@@ -1,0 +1,16 @@
+# Dependency inventory from imports; versions were not supplied or runtime-tested.
+# Install CUDA-compatible torch and torchvision separately first.
+sconf
+PyYAML
+numpy
+Pillow
+scipy
+opencv-python
+lmdb
+einops
+tqdm
+fonttools
+matplotlib
+pandas
+pygame
+tensorboard

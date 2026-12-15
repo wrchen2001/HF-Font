@@ -1,0 +1,1 @@
+Extract the separately supplied asset archive into the repository root. This directory must contain the original VQ-VAE parameter file and character similarity JSON. SHA256SUMS records the original asset hashes. The full VQ-VAE object is retained only for the legacy analysis script. No trained HF-Font generator checkpoint was supplied. Only load trusted PyTorch checkpoints.
