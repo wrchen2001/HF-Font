@@ -1,8 +1,14 @@
 # HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion
 
-Official PyTorch implementation of **"HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion"** by Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu.
+[![arXiv](https://img.shields.io/badge/arXiv-2612.23702-b31b1b.svg)](https://arxiv.org/abs/2612.23702)
+[![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
 
-Paper: [arXiv](http://arxiv.org/abs/2612.23702)
+Official PyTorch implementation of **HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion**.
+
+**Weiran Chen, Guiqian Zhu, Ying Li, Yi Ji, and Chunping Liu**
+
+[[Paper]](https://arxiv.org/abs/2612.23702) 
+
 
 ## Abstract
 
@@ -18,29 +24,34 @@ Few-shot font generation aims to create new fonts with a limited number of glyph
 
 As described in the paper, HF-Font introduces three main designs:
 
-- **Style-Enhanced Module:** Parallel spatial and high-frequency style encoders extract complementary style representations. A Laplacian high-pass filter highlights local glyph details, while a gate mechanism suppresses non-informative spatial feature responses.
+- **Style-Enhanced Module:** Parallel spatial and high-frequency style encoders extract complementary style representations. A Laplacian high-pass filter highlights local glyph details, while a gating mechanism suppresses non-informative spatial feature responses.
 - **Style-Content Fusion Module (SCFM):** Two Grouped Residual Attention Blocks (GRABs), incorporating the Grouped Residual Layer (GRL) and Exponential-Space Relative Position Bias (ES-RPB), integrate style representations with a component-wise content codebook.
 - **Style Contrastive Loss:** The proposed objective encourages high-frequency features of glyphs from the same font to be close while separating features from different fonts.
 
-## Dependencies
+## Installation
 
-The archived implementation is intended for a CUDA-enabled Linux environment. Python 3.8 was used in the original code archive; the exact dependency and CUDA versions for the reported experiments remain to be confirmed.
+HF-Font requires a CUDA-enabled Linux environment. Python 3.8 was used in the original implementation. The exact PyTorch, torchvision, and CUDA versions used in the reported experiments have not been verified.
 
-Install a compatible version of PyTorch and torchvision following the [PyTorch installation guide](https://pytorch.org/get-started/locally/), and then install the remaining dependencies:
+Clone the repository and create a Python environment:
 
 ```bash
 git clone https://github.com/wrchen2001/HF-Font.git
 cd HF-Font
+conda create -n hffont python=3.8
+conda activate hffont
+```
+
+Install CUDA-compatible versions of PyTorch and torchvision following the [official installation guide](https://pytorch.org/get-started/locally/), then install the remaining dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-The dependency inventory includes `sconf`, `PyYAML`, `numpy`, `Pillow`, `scipy`, `opencv-python`, `lmdb`, `einops`, `tqdm`, `fonttools`, `matplotlib`, `pandas`, `pygame`, and `tensorboard`. The requirements file is not a verified environment lockfile. CPU-only inference is not supported by the current implementation.
-
-<!-- TODO: Add the exact tested Python, PyTorch, torchvision, and CUDA versions. -->
+**Note:** CPU-only inference is not supported. The dependency list is not a verified environment lockfile. See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) for reproducibility details.
 
 ## Data Preparation
 
-### Images and Characters
+### 1. Prepare Font Images
 
 1. Collect font files in `.ttf` (TrueType Font) or `.otf` (OpenType Font) format and organize them into content, training, and validation font groups. Use fonts for which you have the appropriate permissions. The content font used in our experiments is Kai (楷体).
 2. Select the characters used for training and testing. In the paper, the dataset contains 575 fonts and 3,500 commonly used Chinese characters per font, rendered at a resolution of 128 × 128 pixels. The experimental splits are summarized below.
@@ -82,7 +93,7 @@ data/FontDirectory/
 
 Each glyph image should be named using the corresponding literal character (e.g., `永.png`). Ensure that each font directory contains the characters required by the corresponding split.
 
-### Construct Meta Files and LMDB Environment
+### 2. Prepare Character Lists and Build the LMDB Dataset
 
 Split the character set into training and validation sets, with each character represented by its uppercase Unicode hexadecimal value (e.g., `永` → `6C38`). The conversion can be performed using `hex(ord(ch))[2:].upper()`.
 
@@ -114,15 +125,15 @@ The output includes `data/FFG3500/lmdb/` and `data/FFG3500/meta/train.json`.
 
 **Note:** The dataset builder replaces the existing LMDB at the specified output path. Use a dedicated output directory.
 
-## Pretrained Weights and Other Assets
+## Pretrained Models
 
 HF-Font requires a pretrained VQ-VAE parameter file and a character-similarity dictionary for both training and inference. Inference additionally requires a trained HF-Font generator checkpoint.
 
 | Asset | Expected file or location | Download |
 | :--- | :--- | :--- |
-| VQ-VAE parameters | `pretrained_weights/VQ-VAE_Parms_chn_.pth` | To be added |
-| Character similarity dictionary | `pretrained_weights/all_char_similarity_unicode.json` | To be added |
-| HF-Font generator checkpoint | Path specified by `--weight` | To be added |
+| VQ-VAE parameters | `pretrained_weights/VQ-VAE_Parms_chn_.pth` | TBA |
+| Character similarity dictionary | `pretrained_weights/all_char_similarity_unicode.json` | TBA |
+| HF-Font generator checkpoint | Path specified by `--weight` | TBA |
 
 <!-- TODO: Add authorized download links for the assets and trained checkpoint. -->
 
@@ -134,14 +145,14 @@ Place the original VQ-VAE and similarity assets in `pretrained_weights/`. If usi
 
 The trained HF-Font generator checkpoint is not included in the current source archive. Only load trusted checkpoints.
 
-## Training Workflow
+## Training
 
 The overall training process described in the paper consists of two stages:
 
 1. Pre-training the content encoder and component-wise codebook based on [VQ-VAE](https://arxiv.org/abs/1711.00937).
 2. Training the few-shot font generation framework using adversarial learning.
 
-### Pre-train the VQ-VAE
+### Stage 1: Pre-train the Content Encoder and Codebook
 
 The glyph feature decomposition network is trained to reconstruct 3,000 Chinese characters rendered in the content font. The paper uses an embedding dimension of 256 and a codebook size of 100. After pre-training, the content encoder and codebook are frozen during the main training stage.
 
@@ -158,7 +169,7 @@ The values above are illustrative only. `VQ-VAE.py` contains legacy analysis cod
 
 <!-- TODO: Add validated VQ-VAE pretraining and similarity computation commands if the original scripts are recovered. -->
 
-### Train HF-Font
+### Stage 2: Train HF-Font
 
 Adjust the configuration file `cfgs/custom.yaml` according to your data and environment.
 
@@ -201,7 +212,7 @@ python train.py hf_font cfgs/custom.yaml --resume path/to/checkpoint.pth
 
 **Note:** The current global style aggregation implementation expects four reference glyphs. Changing `kshot` alone does not enable arbitrary-shot generation. The archived configuration has not been verified against the exact configuration used for the paper; see [Release Review](RELEASE_REVIEW.md) for known implementation and reproducibility notes.
 
-## Infer HF-Font
+## Inference
 
 Prepare a directory of content glyph images and a directory containing at least four reference glyphs from the target font. The content directory must cover the target characters specified in `all_content_json`. Ensure that the VQ-VAE parameters and character-similarity dictionary are available before inference.
 
@@ -229,7 +240,7 @@ The generated glyphs are saved in the `images/` subdirectory of the style-specif
 
 ## Acknowledgements
 
-Our implementation builds upon [VQ-Font](https://github.com/awei669/VQ-Font). We thank the authors for making their code publicly available and our collaborators for their valuable support. The original upstream copyright and MIT license notice are retained in [LICENSE](LICENSE).
+Our implementation builds upon [VQ-Font](https://github.com/awei669/VQ-Font). We sincerely thank the authors for making their code publicly available. The original upstream copyright and MIT license notice are retained in [LICENSE](LICENSE).
 
 <!-- TODO: Confirm the licensing terms for HF-Font modifications and redistributed assets. -->
 
@@ -240,12 +251,12 @@ If you find our work useful in your research, please consider citing our paper.
 ```bibtex
 @article{chen2026hffont,
   title   = {HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion},
-  author  = {Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu},
-  journal = {arXiv preprint 2612.23702},
+  author  = {Chen, Weiran and Zhu, Guiqian and Li, Ying and Ji, Yi and Liu, Chunping},
+  journal = {arXiv preprint arXiv:2612.23702},
   year    = {2026}
 }
 ```
 
 ## Contact
 
-If you have any questions, please feel free to open an issue in this repository or contact wrchen2023@outlook.com.
+If you have any questions, please feel free to open an [issue](https://github.com/wrchen2001/HF-Font/issues) or contact **wrchen2023@outlook.com**.
