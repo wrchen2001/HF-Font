@@ -61,6 +61,7 @@ pip install -r requirements.txt
 | SFSC | 550 | 3,000 | Seen fonts, seen characters (training) |
 | UFUC | 24 | 500 | Unseen fonts, unseen characters (testing) |
 | SFUC | 550 | 500 | Seen fonts, unseen characters (testing) |
+| UFSC | 24 | 3,000 | Unseen fonts, seen characters (testing) |
 
 The content font is used separately from the training and test font groups. The original rendered dataset and font files are not included in this repository.
 
