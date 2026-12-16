@@ -8,7 +8,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2612.23702-b31b1b.svg)](https://arxiv.org/abs/2612.23702)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
 
-Official PyTorch implementation of **HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion**.
+Official PyTorch implementation of **"HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion"**.
 
 **Weiran Chen, Guiqian Zhu, Ying Li, Yi Ji, and Chunping Liu**
 
