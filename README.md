@@ -2,12 +2,11 @@
 
 Official PyTorch implementation of **"HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion"** by Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu.
 
-Paper: arXiv preprint (link to be added).
-<!-- TODO: Replace the line above with: Paper can be found at [arXiv](https://arxiv.org/abs/ARXIV_ID). -->
+Paper: [arXiv](http://arxiv.org/abs/2612.23702)
 
 ## Abstract
 
-Few-shot font generation aims to create new fonts with a limited number of glyph references, greatly reducing the workload of manual font design. However, existing methods still struggle to capture fine-grained glyph details, resulting in stroke errors, artifacts, and blurriness. To address these problems, we propose HF-Font, a framework that generates fonts with higher structural fidelity. Inspired by the observation that high-frequency information highlights distinctive style patterns, such as glyph topology and stroke variation, we introduce a style-enhanced module that incorporates high-frequency features extracted from reference images using a high-pass filter. We further design a Style-Content Fusion Module (SCFM) to integrate spatial and high-frequency style features with a component-wise codebook encoding content semantics. A style contrastive loss is introduced to facilitate high-frequency style learning. Experimental results reported in our paper demonstrate the effectiveness of HF-Font across diverse font styles and characters.
+Few-shot font generation aims to create new fonts with a limited number of glyph references. It can be used to greatly reduce the workload of manual font design. However, although existing methods have achieved satisfactory performance, they still struggle to capture delicate glyph details, thus resulting in stroke errors, artifacts, and blurriness. To address these problems, we propose HF-Font, a novel framework that generates fonts with higher structural fidelity. Specifically, inspired by the observation that high-frequency information of character images often contains distinct style patterns (\textit{e.g.}, glyph topology and stroke variation), we develop a novel style-enhanced module to improve the style extraction by incorporating high-frequency features from reference images using a high-pass filter. Then, for guiding the generation process, we design a Style-Content Fusion Module (SCFM), which integrates the style features with a component-wise codebook that encodes content semantics. Moreover, we also introduce a style contrastive loss to better transfer high-frequency features. Extensive experiments show that our HF-Font outperforms the state-of-the-art methods in both qualitative and quantitative evaluations, demonstrating its effectiveness across diverse font styles and characters.
 
 
 ## Framework
@@ -238,13 +237,11 @@ Our implementation builds upon [VQ-Font](https://github.com/awei669/VQ-Font). We
 
 If you find our work useful in your research, please consider citing our paper.
 
-<!-- TODO: Replace the author field and arXiv identifier with the official metadata after the preprint becomes available. -->
-
 ```bibtex
 @article{chen2026hffont,
   title   = {HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion},
-  author  = {Chen, Weiran and [Co-authors]},
-  journal = {arXiv preprint arXiv:[ARXIV_ID]},
+  author  = {Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu},
+  journal = {arXiv preprint 2612.23702},
   year    = {2026}
 }
 ```
