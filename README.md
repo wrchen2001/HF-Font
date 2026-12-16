@@ -130,21 +130,15 @@ The output includes `data/FFG3500/lmdb/` and `data/FFG3500/meta/train.json`.
 
 HF-Font requires a pretrained VQ-VAE parameter file and a character-similarity dictionary for both training and inference. Inference additionally requires a trained HF-Font generator checkpoint.
 
-| Asset | Expected file or location | Download |
-| :--- | :--- | :--- |
-| VQ-VAE parameters | `pretrained_weights/VQ-VAE_Parms_chn_.pth` | TBA |
-| Character similarity dictionary | `pretrained_weights/all_char_similarity_unicode.json` | TBA |
-| HF-Font generator checkpoint | Path specified by `--weight` | TBA |
+| Asset | Expected file or location
+| :--- | :--- 
+| VQ-VAE parameters | `pretrained_weights/VQ-VAE_Parms_chn_.pth`
+| Character similarity dictionary | `pretrained_weights/all_char_similarity_unicode.json` 
+
 
 <!-- TODO: Add authorized download links for the assets and trained checkpoint. -->
 
-Place the original VQ-VAE and similarity assets in `pretrained_weights/`. If using the separately packaged original assets, extract `HF-Font_assets.zip` into the repository root and verify the provided checksums:
-
-```bash
-(cd pretrained_weights && sha256sum -c SHA256SUMS)
-```
-
-The trained HF-Font generator checkpoint is not included in the current source archive. Only load trusted checkpoints.
+Place the original VQ-VAE and similarity assets in `pretrained_weights/` The trained HF-Font generator checkpoint is not included in the current source archive. Only load trusted checkpoints.
 
 ## Training
 
