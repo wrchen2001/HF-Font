@@ -2,7 +2,6 @@
 
 <div align="center">
   <img src="Paper_IMG/Logo.png" width="100%" alt="Overview of HF-Font">
-  <p><em>Overview of the proposed HF-Font framework.</em></p>
 </div>
 
 
