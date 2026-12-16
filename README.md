@@ -1,5 +1,11 @@
 # HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion
 
+<div align="center">
+  <img src="Paper_IMG/Logo.png" width="100%" alt="Overview of HF-Font">
+  <p><em>Overview of the proposed HF-Font framework.</em></p>
+</div>
+
+
 [![arXiv](https://img.shields.io/badge/arXiv-2612.23702-b31b1b.svg)](https://arxiv.org/abs/2612.23702)
 [![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C.svg)](https://pytorch.org/)
 
