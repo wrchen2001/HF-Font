@@ -30,9 +30,7 @@ As described in the paper, HF-Font introduces three main designs:
 
 ## Installation
 
-HF-Font requires a CUDA-enabled Linux environment. Python 3.8 was used in the original implementation. The exact PyTorch, torchvision, and CUDA versions used in the reported experiments have not been verified.
-
-Clone the repository and create a Python environment:
+HF-Font requires a CUDA-enabled Linux environment. Clone the repository and create a Python environment:
 
 ```bash
 git clone https://github.com/wrchen2001/HF-Font.git
@@ -47,7 +45,7 @@ Install CUDA-compatible versions of PyTorch and torchvision following the [offic
 pip install -r requirements.txt
 ```
 
-**Note:** CPU-only inference is not supported. The dependency list is not a verified environment lockfile. See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) for reproducibility details.
+**Note:** CPU-only inference is not supported. See [RELEASE_REVIEW.md](RELEASE_REVIEW.md) for reproducibility details.
 
 ## Data Preparation
 
@@ -124,7 +122,6 @@ bash build_dataset/build_trainset.sh
 
 The output includes `data/FFG3500/lmdb/` and `data/FFG3500/meta/train.json`.
 
-**Note:** The dataset builder replaces the existing LMDB at the specified output path. Use a dedicated output directory.
 
 ## Pretrained Models
 
@@ -135,10 +132,7 @@ HF-Font requires a pretrained VQ-VAE parameter file and a character-similarity d
 | VQ-VAE parameters | `pretrained_weights/VQ-VAE_Parms_chn_.pth`
 | Character similarity dictionary | `pretrained_weights/all_char_similarity_unicode.json` 
 
-
-<!-- TODO: Add authorized download links for the assets and trained checkpoint. -->
-
-Place the original VQ-VAE and similarity assets in `pretrained_weights/` The trained HF-Font generator checkpoint is not included in the current source archive. Only load trusted checkpoints.
+Place the original VQ-VAE and similarity assets in `pretrained_weights/` The trained HF-Font generator checkpoint is not included in the current source archive.
 
 ## Training
 
