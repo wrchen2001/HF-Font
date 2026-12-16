@@ -195,8 +195,6 @@ To resume training from a checkpoint:
 python train.py hf_font cfgs/custom.yaml --resume path/to/checkpoint.pth
 ```
 
-**Note:** The current global style aggregation implementation expects four reference glyphs. Changing `kshot` alone does not enable arbitrary-shot generation. The archived configuration has not been verified against the exact configuration used for the paper; see [Release Review](RELEASE_REVIEW.md) for known implementation and reproducibility notes.
-
 ## Inference
 
 Prepare a directory of content glyph images and a directory containing at least four reference glyphs from the target font. The content directory must cover the target characters specified in `all_content_json`. Ensure that the VQ-VAE parameters and character-similarity dictionary are available before inference.
