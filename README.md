@@ -9,10 +9,6 @@ Paper: arXiv preprint (link to be added).
 
 Few-shot font generation aims to create new fonts with a limited number of glyph references, greatly reducing the workload of manual font design. However, existing methods still struggle to capture fine-grained glyph details, resulting in stroke errors, artifacts, and blurriness. To address these problems, we propose HF-Font, a framework that generates fonts with higher structural fidelity. Inspired by the observation that high-frequency information highlights distinctive style patterns, such as glyph topology and stroke variation, we introduce a style-enhanced module that incorporates high-frequency features extracted from reference images using a high-pass filter. We further design a Style-Content Fusion Module (SCFM) to integrate spatial and high-frequency style features with a component-wise codebook encoding content semantics. A style contrastive loss is introduced to facilitate high-frequency style learning. Experimental results reported in our paper demonstrate the effectiveness of HF-Font across diverse font styles and characters.
 
-<div align="center">
-  <img src="Paper_IMG/High_frequency.png" width="85%" alt="Glyphs and their high-frequency components">
-  <p><em>Character samples and their corresponding high-frequency components.</em></p>
-</div>
 
 ## Framework
 
