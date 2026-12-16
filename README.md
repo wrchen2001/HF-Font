@@ -225,7 +225,6 @@ The generated glyphs are saved in the `images/` subdirectory of the style-specif
 
 Our implementation builds upon [VQ-Font](https://github.com/awei669/VQ-Font). We sincerely thank the authors for making their code publicly available. The original upstream copyright and MIT license notice are retained in [LICENSE](LICENSE).
 
-<!-- TODO: Confirm the licensing terms for HF-Font modifications and redistributed assets. -->
 
 ## Citation
 
@@ -234,8 +233,8 @@ If you find our work useful in your research, please consider citing our paper.
 ```bibtex
 @article{chen2026hffont,
   title   = {HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion},
-  author  = {Chen, Weiran and Zhu, Guiqian and Li, Ying and Ji, Yi and Liu, Chunping},
-  journal = {arXiv preprint arXiv:2612.23702},
+  author  = {Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu},
+  journal = {arXiv preprint 2612.23702},
   year    = {2026}
 }
 ```
