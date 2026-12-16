@@ -105,7 +105,7 @@ The character lists are provided in `meta/`:
 Run the following command from the repository root to construct the LMDB dataset and corresponding metadata:
 
 ```bash
-python -m build_dataset.build_meta4train \
+python -m build_dataset/build_meta4train.py \
   --saving_dir data/FFG3500 \
   --content_font data/FontDirectory/content/kaititrain_FFG \
   --train_font_dir data/FontDirectory/train \
