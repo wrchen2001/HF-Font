@@ -154,10 +154,6 @@ The pretrained content encoder is also used to compute character similarity scor
 }
 ```
 
-The values above are illustrative only. `VQ-VAE.py` contains legacy analysis code, not a validated standalone VQ-VAE training pipeline. Use the original pretrained assets for the current release.
-
-<!-- TODO: Add validated VQ-VAE pretraining and similarity computation commands if the original scripts are recovered. -->
-
 ### Stage 2: Train HF-Font
 
 Adjust the configuration file `cfgs/custom.yaml` according to your data and environment.
