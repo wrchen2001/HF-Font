@@ -61,7 +61,7 @@ pip install -r requirements.txt
 | SFUC | 550 | 500 | Seen fonts, unseen characters (testing) |
 | UFSC | 24 | 3,000 | Unseen fonts, seen characters (testing) |
 
-The content font is used separately from the training and test font groups. The original rendered dataset and font files are not included in this repository.
+The content font is used separately from the training and test font groups.
 
 3. Place the font files in `data/Fonts/` and use `datasets/font2image.py` to render the glyph images. Adjust the input/output paths and character list in the script if necessary, and organize the rendered images into the following structure:
 
