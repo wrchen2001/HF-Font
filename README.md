@@ -1,6 +1,6 @@
 # HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion
 
-Official PyTorch implementation of **"HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion"** by Weiran Chen and <!-- TODO: add the remaining authors in the final arXiv author order --> [Co-authors].
+Official PyTorch implementation of **"HF-Font: Few-Shot Font Generation via High-Frequency Style Enhancement and Fusion"** by Weiran Chen and Guiqian Zhu and Ying Li and Yi Ji and Chunping Liu.
 
 Paper: arXiv preprint (link to be added).
 <!-- TODO: Replace the line above with: Paper can be found at [arXiv](https://arxiv.org/abs/ARXIV_ID). -->
@@ -231,25 +231,6 @@ bash inference.sh path/to/hf_font.pth \
 
 The generated glyphs are saved in the `images/` subdirectory of the style-specific output directory. The inference script rebuilds a temporary LMDB, so use a dedicated output directory.
 
-## Experimental Results
-
-### Quantitative Results
-
-The following results are reported in the paper for four-reference font generation.
-
-| Dataset | SSIM ↑ | RMSE ↓ | LPIPS ↓ | FID ↓ | L1 ↓ | User Study ↑ |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| UFUC | 0.7518 | 0.2692 | 0.1544 | 50.0632 | 0.0817 | 16.70% |
-| SFUC | 0.7335 | 0.2941 | 0.1677 | 46.1692 | 0.1063 | 17.40% |
-
-These are paper-reported results rather than measurements independently reproduced from the current repository.
-
-### Qualitative Results
-
-<div align="center">
-  <img src="Paper_IMG/Comparison.png" width="100%" alt="Qualitative comparison on UFUC and SFUC">
-  <p><em>Qualitative comparisons on UFUC and SFUC. Blue boxes indicate stroke errors, and red boxes indicate blurring or artifacts.</em></p>
-</div>
 
 ## Acknowledgements
 
