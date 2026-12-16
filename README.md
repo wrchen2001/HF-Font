@@ -241,4 +241,4 @@ If you find our work useful in your research, please consider citing our paper.
 
 ## Contact
 
-If you have any questions, please feel free to open an [issue](https://github.com/wrchen2001/HF-Font/issues) or contact **wrchen2023@outlook.com**.
+If you have any questions, please feel free to open an [issue](https://github.com/wrchen2001/HF-Font/issues) or contact wrchen2023@outlook.com.
